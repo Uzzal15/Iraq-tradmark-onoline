@@ -302,9 +302,12 @@ export default function App() {
           {/* Official Coat of Arms & Government Name */}
           <div className="flex items-center space-x-3.5 text-left select-none">
             <div 
-              onClick={() => setShowLoginModal(true)}
+              onClick={() => {
+                setShowLoginModal(true);
+                showToast("Staff Access Verification Portal Triggered", "info");
+              }}
               className="w-12 h-12 rounded-full border border-slate-200 bg-amber-50/50 p-1 flex items-center justify-center shadow-xs cursor-pointer hover:border-amber-300 transition-colors"
-              title="Official Portal Verification"
+              title="Official Seal - Verification Gate"
             >
               <svg viewBox="0 0 100 100" className="w-10 h-10 text-amber-900">
                 <path 
@@ -335,24 +338,26 @@ export default function App() {
 
           {/* Secure Officer Session Control */}
           <div className="flex items-center gap-3">
-            {isOfficer && (
+            {isOfficer ? (
               <div className="flex items-center space-x-2">
-                <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-150 px-2 py-1 rounded">
+                <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-150 px-2 py-1 rounded">
                   Officer Active: ID-7798
                 </span>
                 <button
                   onClick={() => {
                     setIsOfficer(false);
                     setActiveTab("verifier");
+                    showToast("Switched to Standard Public Searcher", "info");
                   }}
-                  className="px-2.5 py-1 text-[10px] font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded transition cursor-pointer"
+                  className="px-2.5 py-1 text-[10px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded transition cursor-pointer"
+                  title="Hide registrar tools and view as standard public user"
                 >
-                  Logout Staff
+                  View as Public
                 </button>
               </div>
-            )}
+            ) : null}
 
-            <span className={`w-2.5 h-2.5 rounded-full ${hasServerConnection ? "bg-emerald-500 animate-pulse" : "bg-red-500"}`} title={hasServerConnection ? "Ministry Ledger Server Online" : "Disconnected State"} />
+            <span className={`w-2.5 h-2.5 rounded-full ${hasServerConnection ? "bg-emerald-500 animate-pulse" : "bg-emerald-400"}`} title={hasServerConnection ? "Ministry Ledger Server Online" : "Local Sandbox / Static Database (Auto-Saved)"} />
           </div>
 
         </div>
@@ -500,13 +505,6 @@ export default function App() {
           </span>
           <div className="flex space-x-4 items-center">
             <span className="hover:text-amber-800 transition select-none">Law No. 21 of 1957 (Trademarks)</span>
-            <span className="text-slate-350">|</span>
-            <span 
-              onClick={() => setShowLoginModal(true)}
-              className="font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200 cursor-pointer hover:bg-emerald-100 transition-colors select-none"
-            >
-              Official Database State Portal
-            </span>
           </div>
         </div>
       </footer>
